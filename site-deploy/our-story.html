@@ -213,6 +213,8 @@ section{padding:120px 0}
 .tl-card::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);pointer-events:none}
 .tl-card.l{grid-column:1;transform:rotate(-.6deg)}
 .tl-card.r{grid-column:3;transform:rotate(.6deg)}
+.tl-card{transition:translate .35s var(--ease)}
+@media (hover:hover){.tl-card:hover{translate:0 -6px}}
 .tl-src{display:block;font-size:.78rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#8f1d22}
 .tl-card h4{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.15;margin:8px 0}
 .tl-card p{font-size:.92rem;color:var(--ink-soft)}
@@ -507,6 +509,8 @@ section{padding:120px 0}
 .grow-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
 .grow-card{position:relative;padding:44px 28px 30px;background:#fbf6ea;box-shadow:0 10px 26px rgba(8,16,11,.12),0 2px 6px rgba(8,16,11,.08)}
 .grow-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);pointer-events:none}
+.grow-card:nth-child(odd){rotate:-1.4deg}
+.grow-card:nth-child(even){rotate:1.4deg}
 .way-kind{position:absolute;top:22px;left:28px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .grow-card h3{font-size:1.7rem;margin:8px 0 10px}
 .grow-card p{color:var(--ink-soft);font-size:.96rem}
@@ -757,7 +761,7 @@ section{padding:96px 0}
      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm1 5h-2v7l5.5 3.3 1-1.7-4.5-2.7z"/></svg><span>Open 7 days a week<br>during the season</span></p>
    </address>
    <nav class="footer-links" aria-label="Footer">
-    <a href="index.html">Home</a><a href="choose-your-tree.html">Choose your tree</a><a href="our-story.html">Our story</a><a href="community.html">In the community</a><a href="tree-care.html">Tree care</a><a href="visit-contact.html">Visit the farm</a>
+    <a href="index.html">Home</a><a href="choose-your-tree.html">Choose your tree</a><a href="our-story.html">Our story</a><a href="community.html">In the community</a><a href="tree-care.html">Tree care</a><a href="visit-contact.html">Contact the farm</a>
    </nav>
   </div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> Bavarian Christmas Trees</span><span>Website by <a href="https://rora.digital" target="_blank" rel="noopener">Rora Digital</a></span></div>
