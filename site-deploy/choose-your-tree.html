@@ -606,6 +606,27 @@ section{padding:120px 0}
 .scene-mark.reached path{fill:var(--red)}
 .scene-mark.reached text{fill:var(--snow)}
 .scene-mark.hl .mk{translate:0 -10px}
+/* click a scene tag: its step card pops out beside it, then wiggles */
+.how{position:relative}
+.scene-mark{cursor:pointer}
+.scene-mark.on path{fill:var(--red)}
+.scene-mark.on text{fill:var(--snow)}
+.scene-mark.on .mk{translate:0 -10px}
+.step-pop{position:absolute;z-index:6;width:280px;background:#fbf6ea;padding:0 0 20px;text-align:left;box-shadow:0 18px 40px rgba(8,16,11,.28),0 3px 8px rgba(8,16,11,.12);transform-origin:0 40px}
+.step-pop[data-side="l"]{transform-origin:100% 40px}
+.step-pop[hidden]{display:none}
+.step-pop img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.step-pop h3{font-size:1.35rem;margin:10px 20px 6px}
+.step-pop p{margin:0 20px;font-size:.92rem;color:var(--ink-soft)}
+.step-pop .station-num{background:var(--red);color:var(--snow)}
+.step-pop-x{position:absolute;top:8px;right:8px;z-index:1;width:32px;height:32px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(11,31,21,.72);color:var(--snow);font-size:20px;line-height:1;cursor:pointer}
+.step-pop-x:hover{background:var(--night)}
+.step-pop-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.step-pop.in{animation:step-pop .45s cubic-bezier(.34,1.56,.64,1) both,step-wiggle .65s .45s ease-in-out}
+@keyframes step-pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes step-wiggle{0%{transform:rotate(0)}20%{transform:rotate(-2.2deg)}40%{transform:rotate(1.8deg)}60%{transform:rotate(-1.1deg)}80%{transform:rotate(.5deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.step-pop.in{animation:none}}
+@media (max-width:900px){.step-pop{display:none}}
 @media (min-width:901px){
  .how .scene{z-index:0}
  .how .stations{position:relative;z-index:1;margin-top:calc(min(1480px,100vw) * -34 / 1600);padding-inline:22px}
@@ -1163,6 +1184,26 @@ section{padding:96px 0}
   else stations.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('reached',b.top<innerHeight*.7)})}
  stations.forEach((s,i)=>{const t=tags[i];if(!t)return;['pointerenter','focusin'].forEach(e=>s.addEventListener(e,()=>t.classList.add('hl')));['pointerleave','focusout'].forEach(e=>s.addEventListener(e,()=>t.classList.remove('hl')))});
  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
+})();
+/* how it works: click a numbered tag in the scene to pop its step card out beside it */
+(function(){
+ const how=document.querySelector('.how'),scene=how&&how.querySelector('.scene');if(!scene)return;
+ const tags=[...scene.querySelectorAll('.scene-mark')],cards=[...how.querySelectorAll('.station')];if(!tags.length)return;
+ const pop=document.createElement('div');pop.className='step-pop';pop.hidden=true;how.appendChild(pop);
+ let open=-1;
+ const place=()=>{if(open<0)return;const t=tags[open].querySelector('.mk').getBoundingClientRect(),h=how.getBoundingClientRect(),W=pop.offsetWidth||280;
+  let left=t.right-h.left+18,side='r';if(left+W>h.width-16){left=t.left-h.left-18-W;side='l'}
+  pop.style.left=left+'px';pop.style.top=(t.top-h.top-24)+'px';pop.dataset.side=side};
+ const hide=()=>{pop.hidden=true;open=-1;tags.forEach(t=>t.classList.remove('on'))};
+ const show=i=>{const c=cards[i],img=c.querySelector('img');open=i;
+  pop.innerHTML=`<button class="step-pop-x" type="button" aria-label="Close">&times;</button><img src="${img.getAttribute('src')}" alt="" style="${img.getAttribute('style')||''}"><span class="station-num">${i+1}</span><h3>${c.querySelector('h3').innerHTML}</h3><p>${c.querySelector('p').innerHTML}</p>`;
+  pop.querySelector('.step-pop-x').addEventListener('click',hide);
+  tags.forEach((t,j)=>t.classList.toggle('on',j===i));
+  pop.hidden=false;place();pop.classList.remove('in');void pop.offsetWidth;pop.classList.add('in')};
+ tags.forEach((t,i)=>t.addEventListener('click',e=>{e.stopPropagation();open===i?hide():show(i)}));
+ document.addEventListener('click',e=>{if(open>=0&&!pop.contains(e.target))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open>=0)hide()});
+ addEventListener('resize',()=>{if(open<0)return;scene.offsetParent?place():hide()});
 })();
 /* FAQs: one answer open at a time */
 (function(){const ds=[...document.querySelectorAll('.faq-list details')];ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})}))})();

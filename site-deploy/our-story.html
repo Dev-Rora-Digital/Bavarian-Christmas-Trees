@@ -211,10 +211,13 @@ section{padding:120px 0}
 .tl-year{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;font-family:var(--display);font-weight:600;font-size:1.35rem;line-height:1;color:var(--ink);background:var(--gold);padding:10px 14px;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
 .tl-card{grid-row:1;position:relative;background:var(--snow);color:var(--ink);padding:24px 26px 22px;box-shadow:var(--paper-shadow)}
 .tl-card::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);pointer-events:none}
-.tl-card.l{grid-column:1;transform:rotate(-.6deg)}
-.tl-card.r{grid-column:3;transform:rotate(.6deg)}
+.tl-card.l{grid-column:1;--rot:-.6deg;transform:rotate(var(--rot))}
+.tl-card.r{grid-column:3;--rot:.6deg;transform:rotate(var(--rot))}
 .tl-card{transition:translate .35s var(--ease)}
 @media (hover:hover){.tl-card:hover{translate:0 -6px}}
+/* a little wiggle on hover, like the timeline cards on Home and Community */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.tl-card:hover{animation:card-wiggle .65s ease-in-out}}
+@keyframes card-wiggle{0%{transform:rotate(var(--rot))}20%{transform:rotate(calc(var(--rot) - 2.2deg))}40%{transform:rotate(calc(var(--rot) + 1.8deg))}60%{transform:rotate(calc(var(--rot) - 1.1deg))}80%{transform:rotate(calc(var(--rot) + .5deg))}100%{transform:rotate(var(--rot))}}
 .tl-src{display:block;font-size:.78rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#8f1d22}
 .tl-card h4{font-family:var(--display);font-weight:600;font-size:1.3rem;line-height:1.15;margin:8px 0}
 .tl-card p{font-size:.92rem;color:var(--ink-soft)}
@@ -300,7 +303,7 @@ section{padding:120px 0}
  .tl .tl-rope{left:22px}
  .tl-item{grid-template-columns:44px minmax(0,1fr);row-gap:14px}
  .tl-year{grid-column:1/-1;grid-row:auto;justify-self:start}
- .tl-card.l,.tl-card.r{grid-column:2;grid-row:auto;transform:none}
+ .tl-card.l,.tl-card.r{grid-column:2;grid-row:auto;--rot:0deg;transform:none}
  /* --- small screens: a paper tag on a jute rope, always within reach --- */
  .topbar{z-index:30}
  .brand{position:relative;z-index:2}
